@@ -1,6 +1,12 @@
 # Ramsey proofs
 
-Lean formalizations of two problems in Ramsey theory. Each project has its own build instructions and pins Lean and Mathlib to v4.36.0.
+This repository collects mathematical drafts and two Lean projects in Ramsey theory. Each Lean project has its own build instructions and pins Lean and Mathlib to v4.36.0.
+
+## [Classical Ramsey bounds](classical/README.md)
+
+**Research draft · 17 December 2026.** Six chapters compare lower constructions and upper bounds from fixed clique sizes through the diagonal. They include proof outlines, the underlying technical notes and a replay of the dense numerical estimates. The index distinguishes previously formalized statements, new arguments awaiting review and conditional refinements.
+
+[Two-sided estimates](classical/comparison.md) · [Constructions](classical/constructions.md) · [Deletion](classical/deletion.md) · [Sparse bounds](classical/sparse.md) · [Diagonal](classical/diagonal.md) · [Structural results](classical/structure.md)
 
 ## [Off-diagonal Ramsey numbers](off-diagonal/README.md)
 
