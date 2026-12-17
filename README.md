@@ -1,4 +1,23 @@
-# Factorial upper bounds for off-diagonal Ramsey numbers
+# Ramsey proofs
+
+This repository contains two Lean projects with separate build instructions.
+
+- [Ramsey multiplicity of seven-cliques](c89d/README.md) · [Proof](c89d/PROOF.md) · [Lean statement](c89d/lean/Statement.lean)
+- [Off-diagonal Ramsey numbers](#factorial-upper-bounds-for-off-diagonal-ramsey-numbers) · [Lean statements](Discard.lean) · [Build instructions](#checking-the-proofs)
+
+## Ramsey multiplicity of seven-cliques
+
+In a red-blue colouring of a complete graph, what fraction of seven-vertex sets must be monochromatic? Write $c_7$ for the limit of the minimum fraction as the number of vertices tends to infinity. The theorem `RamseySeven.lower_bound` gives
+
+$$
+c_7 \ge \frac{2231}{100000000000} = 2.231 \times 10^{-8}.
+$$
+
+The proof compares three ways to count clique extensions using the same labelled monochromatic seven-clique. At a minimum over vertex weights, a uniformly chosen member of that clique has the original vertex distribution. This lets us relate ordinary edge statistics to the patterns of edges between the clique and four additional vertices.
+
+The [argument](c89d/PROOF.md) uses certificates by Lluís Eriksson and Ricardo Pinho. The [Lean proof](c89d/lean/README.md) checks the inputs and uses `native_decide` for finite computations. A [separate exact replay](c89d/README.md#reproduce-the-finite-checks) uses Python and C++. Independent review is pending. OpenAI Codex assisted with the argument, search, code, formalization and exposition.
+
+## Factorial upper bounds for off-diagonal Ramsey numbers
 
 Let $R(k,t)$ be the least number of vertices that forces a graph to contain a
 $k$-clique or an independent set of size $t$. Write $m=k-2$ and $L=\log t$,
@@ -15,7 +34,7 @@ proof gives the same bound with relative error $o(1)$ even when
 $0<\beta<1/2$, a sharper estimate saves a factor of
 $\exp((4/5+o(1))m/L)$ over my earlier uniform product bound.
 
-## Priority and independent discovery
+### Priority and independent discovery
 
 I credit **Jie Ma and Fulin Yang** with the first discovery of the fixed-$k$
 factorial bound. Their preprint
@@ -32,7 +51,7 @@ already contained the complete Lean proof by clique thinning. I pushed it at
 [scheduled public announcement](https://info.arxiv.org/help/availability.html#announcement-schedule)
 at **01:00 UTC on 15 December**.
 
-## Two proofs by random deletion
+### Two proofs by random deletion
 
 Both arguments start with an $n$-vertex $K_k$-free graph with no independent
 $t$-set. Each vertex neighborhood is $K_{k-1}$-free, so an upper bound $D$
@@ -70,7 +89,7 @@ For the widest range of $k$, I combine this approach with sampling through
 a shared vertex and an entropy estimate that controls many common
 neighborhoods at once.
 
-## Growing cliques and the exponential saving
+### Growing cliques and the exponential saving
 
 When $k$ grows, the small losses at each induction step accumulate. My first
 uniform estimate keeps track of them in the product
@@ -102,7 +121,7 @@ $$
 \frac{P_m(t)}{\binom{t+m}{m+1}}\le \frac{m+1}{(c_\beta L)^m}.
 $$
 
-## Further results
+### Further results
 
 - **A more precise recurrence.** Set $b_0=L$ and
   $b_{i+1}=b_i+L-\log b_i$. For any fixed $0<a\le\beta<1/2$ and integer
@@ -118,11 +137,11 @@ $$
   For $d\ge\exp(\exp(5000))$, the graph contains an independent set of
   size at least $(n/d)(\log d-5\log\log d-1010)$.
 
-## Guide to the Lean proofs
+### Guide to the Lean proofs
 
 The [root module](Discard.lean) imports both proofs and states the main
 graph results using Mathlib predicates. The [release ZIP](ramsey_proofs.zip)
-contains the same Lean project as this checkout. The [first release](https://github.com/jamesal1/ramsey_proofs/tree/b4330bd4078724fbb7938376d7c6d3b69b31b56f)
+contains the off-diagonal project. The seven-clique project is in [c89d](c89d/README.md). The [first release](https://github.com/jamesal1/ramsey_proofs/tree/b4330bd4078724fbb7938376d7c6d3b69b31b56f)
 preserves the original clique-thinning proof.
 
 | Result | Where to look |
@@ -140,7 +159,7 @@ polynomial-factor comparison is **conditional**. The theorem
 (`RankEstimate`). The unconditional polynomial-factor comparison above
 holds for every fixed $\beta<1/3$.
 
-## Checking the proofs
+### Checking the proofs
 
 The project pins Lean and Mathlib to v4.36.0. With
 [Elan](https://github.com/leanprover/elan) installed, run these commands
