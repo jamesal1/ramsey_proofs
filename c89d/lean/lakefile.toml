@@ -1,0 +1,29 @@
+name = "comparison"
+defaultTargets = ["Comparison"]
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+[[lean_lib]]
+name = "Comparison"
+roots = ["Comparison", "Mass", "Orthant", "Forms", "Data89", "Local89", "Box89", "Sampling", "Edge89", "Reports", "Reduction", "Catalogue", "Flags", "Loss", "Tests", "Marked", "Hosts", "RootData", "Root5", "Cover89", "Orbit", "Gram89", "Seven89", "Check7", "Eight89", "Limit89", "Check8", "Support", "Align", "Marks", "ExtensionData", "Extensions", "Safe", "Record", "Integer11", "Enum11", "Bridge", "Witness", "Joint", "Normalize", "PairMoments", "DirectJoint", "Canonical", "MaskAction", "SortMask", "JointAverage", "Scene", "Reading", "JointReal", "FixedReal", "Outsiders", "CliqueRead", "TrackPoint", "ToneRead", "TransitionRead", "Transfer", "TransferAverage", "AnchorRead", "CostRead", "CostScale", "CostAverage", "Compression", "Statement"]
+
+[[lean_lib]]
+name = "Fast89"
+precompileModules = true
+
+[[lean_lib]]
+name = "FastEight"
+precompileModules = true
+
+[[lean_lib]]
+name = "FastCover"
+precompileModules = true
+
+[[lean_lib]]
+name = "FastScore"
+precompileModules = true
+
+[[lean_lib]]
+name = "FastJoint"
+precompileModules = true
